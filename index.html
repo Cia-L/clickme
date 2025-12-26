@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confession link by Danrel</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffeef0;
+            text-align: center;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        h1 { color: #d63384; }
+        .buttons { margin-top: 20px; }
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            margin: 10px;
+            cursor: pointer;
+            border: none;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+        .btn-oo { background-color: #ff4d6d; color: white; }
+        .btn-oo:hover { background-color: 		#088F8F; }
+        .btn-hindi { background-color: 	#088F8F; color: white; }
+        .btn-hindi:hover { background-color: #495057; }
+        #mensahe { margin-top: 20px; font-weight: bold; font-size: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>gusto mo din ba ako?</h1>
+        
+        <div class="buttons">
+            <button class="btn-oo" onclick="sagot('oo')">Oo</button>
+            <button class="btn-hindi" onclick="sagot('hindi')">Hindi</button>
+        </div>
+
+        <p id="mensahe"></p>
+    </div>
+
+    <!-- Audio Elements -->
+    <!-- Palitan ang 'src' ng pangalan ng audio file mo -->
+    <audio id="audioOo" src="my_videoo.mp4"></audio>
+    <audio id="audioHindi" src="my_video19.mp4"></audio>
+
+    <script>
+        function sagot(desisyon) {
+            const display = document.getElementById('mensahe');
+            const audioOo = document.getElementById('audioOo');
+            const audioHindi = document.getElementById('audioHindi');
+
+            
+            audioOo.pause();
+            audioOo.currentTime = 0;
+            audioHindi.pause();
+            audioHindi.currentTime = 0;
+
+            if (desisyon === 'oo') {
+                display.innerText = "we?? totoo ba? 🥹🤭";
+                display.style.color = "#d63384";
+                audioOo.play();
+            } else {
+                display.innerText =
+                "ahh, ganon ba? ok lang naman, hahaha, promise.";
+                display.style.color = "#495057";
+                audioHindi.play();
+            }
+        }
+    </script>
+
+</body>
+</html>
